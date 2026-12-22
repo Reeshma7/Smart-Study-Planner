@@ -1,29 +1,36 @@
-/* =========================
-   DASHBOARD
-========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================
+   GLOBAL DASHBOARD STYLES
+===================================== */
+
+.dashboard,
+.dashboard * {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif !important;
+}
 
 .dashboard {
   min-height: 100vh;
-  background: #f8fafc;
+  background: #f7f7ff;
+  color: #172033;
+  overflow-x: hidden;
 }
 
-/* =========================
+/* =====================================
    HEADER
-========================= */
+===================================== */
 
 .dashboard-header {
-  height: 76px;
-
-  background: white;
-
-  border-bottom: 1px solid #e2e8f0;
-
+  width: 100%;
+  min-height: 82px;
+  padding: 0 6%;
+  background: #ffffff;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-
-  padding: 0 5%;
-
+  align-items: center;
+  border-bottom: 1px solid #ecebfa;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -32,626 +39,546 @@
 .header-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
 }
 
 .header-logo {
-  width: 44px;
-  height: 44px;
-
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #4f46e5
-  );
-
-  color: white;
-
-  font-size: 21px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #5b4bea, #9a43ed);
+  font-size: 25px;
+  box-shadow: 0 6px 16px rgba(99, 72, 220, .22);
 }
 
 .header-brand h2 {
-  font-size: 17px;
-  color: #0f172a;
+  font-size: 19px;
+  font-weight: 800;
+  color: #20203a;
+  letter-spacing: -.5px;
 }
 
 .header-brand p {
   font-size: 12px;
-  color: #94a3b8;
-  margin-top: 2px;
+  color: #9294a8;
+  margin-top: 5px;
 }
 
 .logout-btn {
-  padding: 9px 18px;
-
-  border: 1px solid #e2e8f0;
-
-  background: white;
-
-  border-radius: 8px;
-
-  color: #475569;
-
-  font-weight: 600;
-
-  transition: 0.2s;
+  background: #ffffff;
+  color: #5145cd;
+  border: 1px solid #dcd9fa;
+  padding: 11px 23px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s ease;
 }
 
 .logout-btn:hover {
-  background: #fef2f2;
-  color: #dc2626;
-  border-color: #fecaca;
+  background: #fff0f1;
+  color: #e0445a;
+  border-color: #ffcbd2;
 }
 
-/* =========================
-   MAIN
-========================= */
+/* =====================================
+   MAIN DASHBOARD
+===================================== */
 
 .dashboard-main {
-  max-width: 1350px;
-
-  margin: auto;
-
-  padding: 40px 5%;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 48px 45px 70px;
 }
 
-/* =========================
-   WELCOME
-========================= */
+/* =====================================
+   WELCOME SECTION
+===================================== */
 
 .welcome-section {
-  margin-bottom: 30px;
+  margin-bottom: 36px;
 }
 
 .small-heading {
-  font-size: 12px;
-
-  font-weight: 700;
-
-  color: #4f46e5;
-
-  letter-spacing: 1.5px;
-
-  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: #ece9ff;
+  color: #6650d9;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 17px;
 }
 
 .welcome-section h1 {
-  font-size: clamp(30px, 4vw, 44px);
-
-  line-height: 1.15;
-
-  color: #0f172a;
-
-  letter-spacing: -1px;
-
-  margin-bottom: 10px;
+  font-size: clamp(34px, 3.5vw, 49px);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -2px;
+  color: #17172d;
+  margin-bottom: 13px;
 }
 
 .welcome-section h1 span {
-  color: #4f46e5;
+  background: linear-gradient(100deg, #5847e8, #a13ee9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .welcome-section > div > p:last-child {
-  color: #64748b;
-
+  color: #777e96;
   font-size: 15px;
+  line-height: 1.7;
 }
 
-/* =========================
-   STATISTICS
-========================= */
+/* =====================================
+   STATISTICS GRID
+===================================== */
 
 .stats-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, 1fr);
-
-  gap: 18px;
-
-  margin-bottom: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
 }
 
 .stat-card {
-  background: white;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 14px;
-
-  padding: 20px;
-
+  min-width: 0;
+  min-height: 135px;
   display: flex;
-
   align-items: center;
-
-  gap: 15px;
-
-  transition: 0.2s;
+  gap: 18px;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #ebe9fa;
+  border-radius: 19px;
+  box-shadow: 0 5px 20px rgba(65, 55, 130, .045);
+  transition: .25s ease;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 10px 25px rgba(15, 23, 42, 0.06);
+  transform: translateY(-5px);
+  box-shadow: 0 13px 28px rgba(89, 68, 190, .11);
+  border-color: #d4cdfb;
 }
 
 .stat-icon {
-  width: 46px;
-  height: 46px;
-
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 12px;
-
-  font-size: 20px;
+  border-radius: 16px;
+  font-size: 23px;
 }
 
 .stat-icon.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #edf1ff;
+  color: #5067ed;
 }
 
 .stat-icon.green {
-  background: #ecfdf5;
-  color: #059669;
+  background: #e7faf2;
+  color: #10a77b;
 }
 
 .stat-icon.orange {
-  background: #fff7ed;
-  color: #ea580c;
+  background: #fff3e5;
+  color: #e99a32;
 }
 
 .stat-icon.red {
-  background: #fef2f2;
-  color: #dc2626;
+  background: #fff0f2;
+  color: #ed5367;
 }
 
 .stat-card p {
-  font-size: 12px;
-  color: #64748b;
-  margin-bottom: 4px;
+  color: #858ba0;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
 }
 
 .stat-card h3 {
-  font-size: 24px;
-  color: #0f172a;
+  color: #20203a;
+  font-size: 30px;
+  font-weight: 850;
 }
 
-/* =========================
-   CONTENT GRID
-========================= */
+/* =====================================
+   FORM AND TASK LAYOUT
+===================================== */
 
 .content-grid {
   display: grid;
-
-  grid-template-columns:
-    380px 1fr;
-
-  gap: 25px;
-
+  grid-template-columns: 360px minmax(0, 1fr);
   align-items: start;
+  gap: 25px;
 }
 
-/* =========================
-   FORM CARD
-========================= */
+.task-form-card,
+.tasks-section {
+  min-width: 0;
+}
+
+/* =====================================
+   CREATE TASK FORM
+===================================== */
 
 .task-form-card {
-  background: white;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 16px;
-
-  padding: 25px;
-
+  background: #ffffff;
+  border: 1px solid #ebe9fa;
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow: 0 6px 22px rgba(65, 55, 130, .045);
   position: sticky;
-
-  top: 100px;
+  top: 105px;
 }
 
 .section-title {
   display: flex;
-
-  align-items: flex-start;
-
   justify-content: space-between;
-
-  margin-bottom: 25px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
 }
 
 .section-title h2,
 .tasks-header h2 {
-  font-size: 19px;
-
-  color: #0f172a;
-
-  margin-bottom: 5px;
+  color: #20203a;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+  margin-bottom: 7px;
 }
 
 .section-title p,
 .tasks-header p {
-  font-size: 13px;
-
-  color: #94a3b8;
+  color: #9296a9;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .cancel-btn {
+  background: #fff0f1;
+  color: #e34b62;
   border: none;
-
-  background: #fef2f2;
-
-  color: #dc2626;
-
-  padding: 6px 10px;
-
-  border-radius: 6px;
-
+  padding: 8px 12px;
+  border-radius: 8px;
   font-size: 12px;
+  font-weight: 700;
 }
 
+/* =====================================
+   FORM FIELDS
+===================================== */
+
 .form-field {
-  margin-bottom: 17px;
+  min-width: 0;
+  margin-bottom: 20px;
 }
 
 .form-field label {
   display: block;
-
   font-size: 13px;
-
-  font-weight: 600;
-
-  color: #334155;
-
-  margin-bottom: 7px;
+  font-weight: 700;
+  color: #363b52;
+  margin-bottom: 9px;
 }
 
 .form-field input,
 .form-field textarea,
 .form-field select {
+  display: block;
   width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: #f9f9ff;
+  border: 1px solid #e0e2f0;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #34384e;
+  transition: .2s ease;
+}
 
-  box-sizing: border-box;
-
-  padding: 12px 13px;
-
-  border: 1px solid #cbd5e1;
-
-  border-radius: 9px;
-
-  background: #f8fafc;
-
-  color: #1e293b;
-
-  font-size: 14px;
-
-  transition: 0.2s;
+.form-field input {
+  min-height: 47px;
 }
 
 .form-field textarea {
-  min-height: 90px;
-
+  min-height: 115px;
   resize: vertical;
+  line-height: 1.6;
 }
 
 .form-field input:focus,
 .form-field textarea:focus,
 .form-field select:focus {
-  border-color: #4f46e5;
-
-  background: white;
-
-  box-shadow:
-    0 0 0 3px rgba(79, 70, 229, 0.08);
+  outline: none;
+  background: #ffffff;
+  border-color: #7664ed;
+  box-shadow: 0 0 0 4px rgba(118, 100, 237, .11);
 }
 
 .form-row {
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
   gap: 12px;
 }
 
+/* =====================================
+   ADD TASK BUTTON
+===================================== */
+
 .add-task-btn {
   width: 100%;
-
+  min-height: 49px;
   border: none;
-
-  padding: 13px;
-
-  border-radius: 9px;
-
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #4f46e5
-  );
-
-  color: white;
-
+  border-radius: 11px;
+  background: linear-gradient(110deg, #5748e8, #913ce9);
+  color: #ffffff;
   font-size: 14px;
-
-  font-weight: 600;
-
-  transition: 0.2s;
+  font-weight: 750;
+  box-shadow: 0 7px 17px rgba(103, 72, 221, .22);
+  transition: .25s ease;
 }
 
 .add-task-btn:hover {
-  transform: translateY(-1px);
-
-  box-shadow:
-    0 8px 20px rgba(79, 70, 229, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 11px 22px rgba(103, 72, 221, .30);
 }
 
-/* =========================
-   TASK SECTION
-========================= */
-
-.tasks-section {
-  min-width: 0;
-}
+/* =====================================
+   TASK SECTION HEADER
+===================================== */
 
 .tasks-header {
+  min-height: 55px;
   display: flex;
-
-  justify-content: space-between;
-
   align-items: center;
-
-  margin-bottom: 17px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .task-count {
-  background: #eef2ff;
-
-  color: #4f46e5;
-
+  background: #ebe9ff;
+  color: #6350d8;
+  padding: 8px 15px;
+  border-radius: 30px;
   font-size: 12px;
-
-  font-weight: 600;
-
-  padding: 6px 10px;
-
-  border-radius: 20px;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
-/* =========================
-   TASK CARD
-========================= */
+/* =====================================
+   TASK LIST
+===================================== */
 
 .task-list {
   display: flex;
-
   flex-direction: column;
-
-  gap: 14px;
+  gap: 17px;
 }
 
 .task-card {
-  background: white;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 14px;
-
-  padding: 20px;
-
-  transition: 0.2s;
+  background: #ffffff;
+  border: 1px solid #e9e7f5;
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: 0 5px 17px rgba(55, 45, 110, .035);
+  transition: .25s ease;
 }
 
 .task-card:hover {
-  border-color: #c7d2fe;
-
-  box-shadow:
-    0 8px 25px rgba(15, 23, 42, 0.05);
+  border-color: #c9c0fa;
+  box-shadow: 0 10px 25px rgba(79, 70, 180, .09);
+  transform: translateY(-3px);
 }
 
 .completed-task {
-  opacity: 0.75;
+  background: #fbfffd;
 }
 
 .task-top {
   display: flex;
-
   justify-content: space-between;
-
+  align-items: flex-start;
   gap: 15px;
+  margin-bottom: 20px;
+}
 
-  margin-bottom: 15px;
+.task-top > div {
+  min-width: 0;
 }
 
 .task-top h3 {
-  font-size: 16px;
-
-  color: #0f172a;
-
-  margin-bottom: 5px;
+  color: #252740;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 
 .task-top p {
+  color: #83899e;
   font-size: 13px;
-
-  color: #64748b;
-
-  line-height: 1.5;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .priority {
-  height: fit-content;
-
-  padding: 5px 9px;
-
-  border-radius: 20px;
-
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 30px;
   font-size: 11px;
-
-  font-weight: 700;
-
-  white-space: nowrap;
+  font-weight: 800;
 }
 
 .priority.high {
-  background: #fef2f2;
-  color: #dc2626;
+  background: #fff0f2;
+  color: #e34e67;
 }
 
 .priority.medium {
-  background: #fff7ed;
-  color: #ea580c;
+  background: #fff5e8;
+  color: #d98729;
 }
 
 .priority.low {
-  background: #ecfdf5;
-  color: #059669;
+  background: #e9faf2;
+  color: #129b70;
 }
+
+/* =====================================
+   TASK DETAILS
+===================================== */
 
 .task-details {
   display: flex;
-
   align-items: center;
-
+  flex-wrap: wrap;
   gap: 15px;
-
-  padding: 12px 0;
-
-  border-top: 1px solid #f1f5f9;
-
-  border-bottom: 1px solid #f1f5f9;
-
+  padding: 15px 0;
+  border-top: 1px solid #f0eff7;
+  border-bottom: 1px solid #f0eff7;
+  color: #858ba0;
   font-size: 12px;
-
-  color: #64748b;
 }
 
 .status.completed {
-  color: #059669;
-  font-weight: 600;
+  color: #10a77b;
+  font-weight: 750;
 }
 
 .status.pending {
-  color: #ea580c;
-  font-weight: 600;
+  color: #e28b36;
+  font-weight: 750;
 }
+
+/* =====================================
+   TASK ACTION BUTTONS
+===================================== */
 
 .task-actions {
   display: flex;
-
-  gap: 8px;
-
-  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
 }
 
 .task-actions button {
   border: none;
-
-  padding: 7px 11px;
-
-  border-radius: 7px;
-
+  padding: 10px 14px;
+  border-radius: 9px;
   font-size: 12px;
-
-  font-weight: 600;
-
-  transition: 0.2s;
+  font-weight: 700;
+  transition: .2s ease;
 }
 
 .complete-btn {
-  background: #ecfdf5;
-
-  color: #059669;
+  background: #e9faf2;
+  color: #109a70;
 }
 
 .complete-btn:hover {
-  background: #d1fae5;
+  background: #d4f5e6;
 }
 
 .edit-btn {
-  background: #eff6ff;
-
-  color: #2563eb;
+  background: #edf1ff;
+  color: #5266dd;
 }
 
 .edit-btn:hover {
-  background: #dbeafe;
+  background: #dfe6ff;
 }
 
 .delete-btn {
-  background: #fef2f2;
-
-  color: #dc2626;
+  background: #fff0f2;
+  color: #e34d62;
 }
 
 .delete-btn:hover {
-  background: #fee2e2;
+  background: #ffe0e5;
 }
 
-/* =========================
+/* =====================================
    EMPTY STATE
-========================= */
+===================================== */
 
 .empty-state {
-  background: white;
-
-  border: 1px dashed #cbd5e1;
-
-  border-radius: 14px;
-
-  padding: 60px 20px;
-
+  background: #ffffff;
+  border: 1.5px dashed #d5d0f4;
+  border-radius: 19px;
+  padding: 65px 20px;
   text-align: center;
 }
 
 .empty-icon {
-  width: 60px;
-  height: 60px;
-
-  margin: 0 auto 15px;
-
+  width: 70px;
+  height: 70px;
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  background: #eef2ff;
-
-  border-radius: 50%;
-
-  font-size: 25px;
+  background: #efedff;
+  border-radius: 22px;
+  margin: 0 auto 18px;
+  font-size: 30px;
 }
 
 .empty-state h3 {
-  color: #334155;
-
-  margin-bottom: 7px;
+  font-size: 19px;
+  color: #30334e;
+  margin-bottom: 9px;
 }
 
 .empty-state p {
-  color: #94a3b8;
-
   font-size: 13px;
+  color: #9095a8;
+  line-height: 1.6;
 }
 
-/* =========================
-   RESPONSIVE TABLET
-========================= */
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1050px) {
+  .dashboard-main {
+    padding: 38px 28px 55px;
+  }
 
   .stats-grid {
-    grid-template-columns:
-      repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .content-grid {
@@ -663,25 +590,29 @@
   }
 }
 
-/* =========================
-   RESPONSIVE MOBILE
-========================= */
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
-@media (max-width: 650px) {
-
+@media (max-width: 600px) {
   .dashboard-header {
-    height: 68px;
+    min-height: 70px;
+    padding: 0 16px;
+  }
 
-    padding: 0 18px;
+  .header-brand {
+    gap: 10px;
   }
 
   .header-logo {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+    border-radius: 12px;
   }
 
   .header-brand h2 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .header-brand p {
@@ -689,49 +620,76 @@
   }
 
   .logout-btn {
-    padding: 7px 12px;
-
-    font-size: 12px;
+    padding: 9px 13px;
+    font-size: 11px;
   }
 
   .dashboard-main {
-    padding: 25px 16px;
+    padding: 30px 16px 45px;
+  }
+
+  .welcome-section {
+    margin-bottom: 27px;
+  }
+
+  .small-heading {
+    font-size: 10px;
   }
 
   .welcome-section h1 {
-    font-size: 31px;
+    font-size: clamp(30px, 8vw, 37px);
+    letter-spacing: -1.2px;
+  }
+
+  .welcome-section > div > p:last-child {
+    font-size: 13px;
   }
 
   .stats-grid {
-    grid-template-columns:
-      1fr 1fr;
-
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 27px;
   }
 
   .stat-card {
+    min-height: 115px;
     padding: 14px;
-
+    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
+    border-radius: 15px;
   }
 
   .stat-icon {
     width: 38px;
     height: 38px;
-
-    font-size: 16px;
-  }
-
-  .stat-card h3 {
-    font-size: 20px;
+    font-size: 18px;
+    border-radius: 12px;
   }
 
   .stat-card p {
-    font-size: 10px;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .stat-card h3 {
+    font-size: 25px;
   }
 
   .task-form-card {
-    padding: 18px;
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .section-title h2,
+  .tasks-header h2 {
+    font-size: 19px;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 14px;
   }
 
   .form-row {
@@ -739,55 +697,57 @@
     gap: 0;
   }
 
+  .tasks-header {
+    align-items: flex-start;
+  }
+
   .task-card {
-    padding: 16px;
+    padding: 17px;
+    border-radius: 15px;
   }
 
-  .task-top {
-    flex-direction: column;
-
-    gap: 10px;
+  .task-top h3 {
+    font-size: 17px;
   }
 
-  .priority {
-    width: fit-content;
+  .task-top p {
+    font-size: 13px;
   }
 
   .task-details {
     flex-direction: column;
-
     align-items: flex-start;
-
-    gap: 7px;
+    gap: 10px;
   }
 
   .task-actions {
-    flex-wrap: wrap;
+    gap: 7px;
   }
 
   .task-actions button {
     flex: 1;
-
-    min-width: 90px;
-  }
-
-  .tasks-header {
-    align-items: flex-start;
+    padding: 10px 8px;
+    font-size: 11px;
   }
 }
 
-/* =========================
-   SMALL MOBILE
-========================= */
+/* =====================================
+   EXTRA SMALL MOBILE
+===================================== */
 
-@media (max-width: 400px) {
+@media (max-width: 360px) {
+  .dashboard-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .welcome-section h1 {
-    font-size: 28px;
+  .stat-card {
+    flex-direction: row;
+    align-items: center;
   }
 
   .task-actions {
@@ -796,5 +756,146 @@
 
   .task-actions button {
     width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =================================
+   DESKTOP TYPOGRAPHY IMPROVEMENT
+================================= */
+
+@media (min-width: 1024px) {
+
+  /* Header */
+  .header-brand h2 {
+    font-size: 30px;
+  }
+
+  .header-brand p {
+    font-size: 20px;
+  }
+
+  .logout-btn {
+    font-size: 20px;
+    padding: 12px 22px;
+  }
+
+  /* Welcome section */
+  .small-heading {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-section h1 {
+    font-size: 46px;
+    line-height: 1.25;
+  }
+
+  .welcome-section > div > p:last-child {
+    font-size: 20px;
+  }
+
+  /* Statistics */
+  .stat-card {
+    padding: 26px;
+    gap: 18px;
+    min-height: 125px;
+  }
+
+  .stat-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 30px;
+  }
+
+  .stat-card p {
+    font-size: 20px;
+  }
+
+  .stat-card h3 {
+    font-size: 30px;
+  }
+
+  /* Form headings */
+  .section-title h2,
+  .tasks-header h2 {
+    font-size: 30px;
+  }
+
+  .section-title p,
+  .tasks-header p {
+    font-size: 20px;
+  }
+
+  /* Form fields */
+  .form-field label {
+    font-size: 20px;
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    font-size: 20px;
+    padding: 14px 15px;
+  }
+
+  .form-field textarea {
+    min-height: 110px;
+  }
+
+  .add-task-btn {
+    font-size: 20px;
+    padding: 16px;
+  }
+
+  /* Task cards */
+  .task-card {
+    padding: 26px;
+  }
+
+  .task-top h3 {
+    font-size: 30px;
+  }
+
+  .task-top p {
+    font-size: 20px;
+  }
+
+  .priority {
+    font-size: 20px;
+    padding: 7px 12px;
+  }
+
+  .task-details {
+    font-size: 20px;
+    padding: 16px 0;
+  }
+
+  .task-actions button {
+    font-size: 20px;
+    padding: 10px 15px;
+  }
+
+  .task-count {
+    font-size: 20px;
+    padding: 8px 14px;
+  }
+
+  /* Empty state */
+  .empty-state h3 {
+    font-size: 25px;
+  }
+
+  .empty-state p {
+    font-size: 20px;
   }
 }
