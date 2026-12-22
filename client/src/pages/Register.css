@@ -1,0 +1,151 @@
+
+/* Register Card */
+.register-card {
+  width: 100%;
+  max-width: 450px;
+  max-height: 95vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+/* Register Header */
+.register-card .login-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.register-card .login-header h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.register-card .login-header p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Form Groups */
+.register-card .form-group {
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.register-card .form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.register-card .form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+/* Register Button */
+.register-card .login-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Login Link */
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.register-link a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet Responsive */
+@media screen and (max-width: 768px) {
+  .register-card {
+    max-width: 420px;
+    padding: 25px;
+    max-height: 90vh;
+  }
+
+  .register-card .login-header h2 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 480px) {
+  .register-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+    padding: 22px 18px;
+    border-radius: 12px;
+    margin: 10px;
+  }
+
+  .register-card .login-header {
+    margin-bottom: 18px;
+  }
+
+  .register-card .login-header h2 {
+    font-size: 22px;
+  }
+
+  .register-card .login-header p {
+    font-size: 13px;
+  }
+
+  .register-card .form-group {
+    margin-bottom: 12px;
+  }
+
+  .register-card .form-group input {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .register-card .login-button {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .register-link {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+}
+
+/* Small Mobile Screens */
+@media screen and (max-width: 360px) {
+  .register-card {
+    padding: 18px 14px;
+  }
+
+  .register-card .login-header h2 {
+    font-size: 20px;
+  }
+
+  .register-card .form-group label {
+    font-size: 13px;
+  }
+
+  .register-card .form-group input {
+    font-size: 13px;
+  }
+}

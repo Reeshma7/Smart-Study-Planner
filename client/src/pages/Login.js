@@ -1,6 +1,8 @@
+
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import API_URL from "../api";
 import "./Login.css";
 
 function Login() {
@@ -17,29 +19,24 @@ function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        {
-          email,
-          password,
-        }
+        `${API_URL}/api/auth/login`,
+        { email, password }
       );
 
       localStorage.setItem("token", res.data.token);
 
       alert("Login Successful");
-
       navigate("/dashboard");
     } catch (err) {
-      alert("Invalid Credentials");
+      console.error("Login error:", err);
+      alert(err.response?.data?.message || "Invalid Credentials");
     }
   };
 
   return (
     <div className="login-page">
 
-      {/* Left Section */}
       <div className="login-left">
-
         <div className="brand">
           <div className="brand-icon">📚</div>
           <span>Smart Study Planner</span>
@@ -59,27 +56,19 @@ function Login() {
 
           <div className="feature-list">
             <div className="feature">
-              <span>✓</span>
-              Organize your study tasks
+              <span>✓</span> Organize your study tasks
             </div>
-
             <div className="feature">
-              <span>✓</span>
-              Track your progress
+              <span>✓</span> Track your progress
             </div>
-
             <div className="feature">
-              <span>✓</span>
-              Never miss a deadline
+              <span>✓</span> Never miss a deadline
             </div>
           </div>
         </div>
-
       </div>
 
-      {/* Right Section */}
       <div className="login-right">
-
         <div className="login-card">
 
           <div className="mobile-brand">
@@ -93,7 +82,6 @@ function Login() {
 
           <div className="form-group">
             <label>Email Address</label>
-
             <input
               type="email"
               placeholder="Enter your email"
@@ -104,36 +92,32 @@ function Login() {
 
           <div className="form-group">
             <label>Password</label>
-
             <input
               type="password"
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  loginUser();
-                }
+                if (e.key === "Enter") loginUser();
               }}
             />
           </div>
 
-          <button
-            className="login-button"
-            onClick={loginUser}
-          >
-            Login
-            <span>→</span>
+          <button className="login-button" onClick={loginUser}>
+            Login <span>→</span>
           </button>
 
           <p className="login-footer">
             Start organizing your studies and achieve your goals.
           </p>
 
+          <p className="register-link">
+            Don't have an account?{" "}
+            <Link to="/register">Create Account</Link>
+          </p>
+
         </div>
-
       </div>
-
     </div>
   );
 }

@@ -1,5 +1,7 @@
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import "../index.css";
 import "./Dashboard.css";
 
@@ -23,7 +25,7 @@ function Dashboard() {
   const fetchTasks = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/task/get",
+        `${API_URL}/api/task/get`,
         {
           token,
         }
@@ -46,9 +48,8 @@ function Dashboard() {
 
     try {
       if (editId) {
-        // UPDATE TASK
         await axios.post(
-          "http://localhost:5000/api/task/update",
+          `${API_URL}/api/task/update`,
           {
             token,
             taskId: editId,
@@ -60,12 +61,10 @@ function Dashboard() {
         );
 
         alert("Task Updated");
-
         setEditId(null);
       } else {
-        // ADD TASK
         await axios.post(
-          "http://localhost:5000/api/task/add",
+          `${API_URL}/api/task/add`,
           {
             token,
             title,
@@ -79,7 +78,6 @@ function Dashboard() {
       }
 
       clearForm();
-
       fetchTasks();
     } catch (error) {
       console.error("Error saving task:", error);
@@ -104,7 +102,7 @@ function Dashboard() {
   const deleteTask = async (id) => {
     try {
       await axios.post(
-        "http://localhost:5000/api/task/delete",
+        `${API_URL}/api/task/delete`,
         {
           token,
           taskId: id,
@@ -112,7 +110,6 @@ function Dashboard() {
       );
 
       alert("Task Deleted");
-
       fetchTasks();
     } catch (error) {
       console.error("Error deleting task:", error);
@@ -148,7 +145,7 @@ function Dashboard() {
           : "Completed";
 
       await axios.post(
-        "http://localhost:5000/api/task/status",
+        `${API_URL}/api/task/status`,
         {
           token,
           taskId: task._id,
@@ -168,14 +165,12 @@ function Dashboard() {
   // =========================
   const logout = () => {
     localStorage.removeItem("token");
-
     window.location.href = "/";
   };
 
   // =========================
   // STATISTICS
   // =========================
-
   const completedTasks = tasks.filter(
     (task) => task.status === "Completed"
   ).length;
@@ -198,10 +193,7 @@ function Dashboard() {
   return (
     <div className="dashboard">
 
-      {/* =========================
-          HEADER
-      ========================= */}
-
+      {/* HEADER */}
       <header className="dashboard-header">
 
         <div className="header-brand">
@@ -229,17 +221,10 @@ function Dashboard() {
 
       </header>
 
-
-      {/* =========================
-          MAIN CONTENT
-      ========================= */}
-
+      {/* MAIN CONTENT */}
       <main className="dashboard-main">
 
-        {/* =========================
-            WELCOME SECTION
-        ========================= */}
-
+        {/* WELCOME SECTION */}
         <section className="welcome-section">
 
           <div>
@@ -262,14 +247,8 @@ function Dashboard() {
 
         </section>
 
-
-        {/* =========================
-            STATISTICS
-        ========================= */}
-
+        {/* STATISTICS */}
         <section className="stats-grid">
-
-          {/* Total Tasks */}
 
           <div className="stat-card">
 
@@ -278,19 +257,11 @@ function Dashboard() {
             </div>
 
             <div>
-
               <p>Total Tasks</p>
-
-              <h3>
-                {tasks.length}
-              </h3>
-
+              <h3>{tasks.length}</h3>
             </div>
 
           </div>
-
-
-          {/* Completed */}
 
           <div className="stat-card">
 
@@ -299,19 +270,11 @@ function Dashboard() {
             </div>
 
             <div>
-
               <p>Completed</p>
-
-              <h3>
-                {completedTasks}
-              </h3>
-
+              <h3>{completedTasks}</h3>
             </div>
 
           </div>
-
-
-          {/* Pending */}
 
           <div className="stat-card">
 
@@ -320,19 +283,11 @@ function Dashboard() {
             </div>
 
             <div>
-
               <p>Pending</p>
-
-              <h3>
-                {pendingTasks}
-              </h3>
-
+              <h3>{pendingTasks}</h3>
             </div>
 
           </div>
-
-
-          {/* High Priority */}
 
           <div className="stat-card">
 
@@ -341,30 +296,18 @@ function Dashboard() {
             </div>
 
             <div>
-
               <p>High Priority</p>
-
-              <h3>
-                {highPriorityTasks}
-              </h3>
-
+              <h3>{highPriorityTasks}</h3>
             </div>
 
           </div>
 
         </section>
 
-
-        {/* =========================
-            FORM + TASK LIST
-        ========================= */}
-
+        {/* FORM + TASK LIST */}
         <section className="content-grid">
 
-          {/* =========================
-              CREATE TASK FORM
-          ========================= */}
-
+          {/* CREATE TASK FORM */}
           <div className="task-form-card">
 
             <div className="section-title">
@@ -385,9 +328,6 @@ function Dashboard() {
 
               </div>
 
-
-              {/* Cancel Edit */}
-
               {editId && (
                 <button
                   className="cancel-btn"
@@ -399,14 +339,10 @@ function Dashboard() {
 
             </div>
 
-
-            {/* Task Title */}
-
+            {/* TASK TITLE */}
             <div className="form-field">
 
-              <label>
-                Task Title
-              </label>
+              <label>Task Title</label>
 
               <input
                 type="text"
@@ -419,14 +355,10 @@ function Dashboard() {
 
             </div>
 
-
-            {/* Description */}
-
+            {/* DESCRIPTION */}
             <div className="form-field">
 
-              <label>
-                Description
-              </label>
+              <label>Description</label>
 
               <textarea
                 placeholder="Add a short description..."
@@ -438,16 +370,12 @@ function Dashboard() {
 
             </div>
 
-
-            {/* Deadline + Priority */}
-
+            {/* DEADLINE + PRIORITY */}
             <div className="form-row">
 
               <div className="form-field">
 
-                <label>
-                  Deadline
-                </label>
+                <label>Deadline</label>
 
                 <input
                   type="date"
@@ -459,12 +387,9 @@ function Dashboard() {
 
               </div>
 
-
               <div className="form-field">
 
-                <label>
-                  Priority
-                </label>
+                <label>Priority</label>
 
                 <select
                   value={priority}
@@ -491,9 +416,7 @@ function Dashboard() {
 
             </div>
 
-
-            {/* Save Button */}
-
+            {/* SAVE BUTTON */}
             <button
               className="add-task-btn"
               onClick={saveTask}
@@ -505,20 +428,14 @@ function Dashboard() {
 
           </div>
 
-
-          {/* =========================
-              TASK LIST
-          ========================= */}
-
+          {/* TASK LIST */}
           <div className="tasks-section">
 
             <div className="tasks-header">
 
               <div>
 
-                <h2>
-                  Your Tasks
-                </h2>
+                <h2>Your Tasks</h2>
 
                 <p>
                   Manage your study activities
@@ -535,11 +452,7 @@ function Dashboard() {
 
             </div>
 
-
-            {/* =========================
-                EMPTY STATE
-            ========================= */}
-
+            {/* EMPTY STATE */}
             {tasks.length === 0 ? (
 
               <div className="empty-state">
@@ -548,9 +461,7 @@ function Dashboard() {
                   📚
                 </div>
 
-                <h3>
-                  No tasks yet
-                </h3>
+                <h3>No tasks yet</h3>
 
                 <p>
                   Create your first study task
@@ -561,10 +472,7 @@ function Dashboard() {
 
             ) : (
 
-              /* =========================
-                 TASK LIST
-              ========================= */
-
+              /* TASK LIST */
               <div className="task-list">
 
                 {tasks.map((task) => (
@@ -578,15 +486,12 @@ function Dashboard() {
                     key={task._id}
                   >
 
-                    {/* Task Top */}
-
+                    {/* TASK TOP */}
                     <div className="task-top">
 
                       <div>
 
-                        <h3>
-                          {task.title}
-                        </h3>
+                        <h3>{task.title}</h3>
 
                         <p>
                           {task.description ||
@@ -595,9 +500,7 @@ function Dashboard() {
 
                       </div>
 
-
-                      {/* Priority */}
-
+                      {/* PRIORITY */}
                       <span
                         className={`priority ${
                           task.priority
@@ -610,9 +513,7 @@ function Dashboard() {
 
                     </div>
 
-
-                    {/* Task Details */}
-
+                    {/* TASK DETAILS */}
                     <div className="task-details">
 
                       <span>
@@ -635,9 +536,7 @@ function Dashboard() {
 
                     </div>
 
-
-                    {/* Buttons */}
-
+                    {/* BUTTONS */}
                     <div className="task-actions">
 
                       <button
@@ -646,13 +545,10 @@ function Dashboard() {
                           toggleStatus(task)
                         }
                       >
-
                         {task.status === "Completed"
                           ? "Mark Pending"
                           : "Mark Completed"}
-
                       </button>
-
 
                       <button
                         className="edit-btn"
@@ -662,7 +558,6 @@ function Dashboard() {
                       >
                         Edit
                       </button>
-
 
                       <button
                         className="delete-btn"
