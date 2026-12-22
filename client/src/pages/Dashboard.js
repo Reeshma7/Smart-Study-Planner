@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import API_URL from "../api";
 import "../index.css";
@@ -22,7 +22,7 @@ function Dashboard() {
   // =========================
   // GET ALL TASKS
   // =========================
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     try {
       const res = await axios.post(
         `${API_URL}/api/task/get`,
@@ -35,7 +35,7 @@ function Dashboard() {
     } catch (error) {
       console.error("Error fetching tasks:", error);
     }
-  };
+  }, [token]);
 
   // =========================
   // ADD / UPDATE TASK
@@ -188,7 +188,7 @@ function Dashboard() {
   // =========================
   useEffect(() => {
     fetchTasks();
-  }, []);
+  }, [fetchTasks]);
 
   return (
     <div className="dashboard">
